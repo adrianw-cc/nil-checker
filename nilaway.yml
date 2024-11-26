@@ -1,0 +1,4 @@
+checks:
+  - enable-all
+  - exclude-path:
+    - "*_test.go"

@@ -1,0 +1,40 @@
+# golangci-lint configuration focused on nilness checks
+linters-settings:
+  nilness:
+    # Check for impossible nil comparisons
+    check-nil: true
+    
+    # Suggest ways to simplify code involving nil checks
+    suggest-refactor: true
+
+linters:
+  # Enable only nilness-related linters
+  enable:
+    - nilness    # Finds logic errors with nil values
+    - errcheck   # Recommended companion to catch unhandled errors
+    - govet      # Additional nil-related checks
+
+run:
+  # Timeout for analysis
+  timeout: 5m
+  
+  # Only run nilness-specific checks
+  skip-dirs:
+    - testdata
+    - mocks
+
+issues:
+  # Exclude some common nil-related false positives
+  exclude-rules:
+    # Ignore certain nil checks in test files
+    - path: _test\.go
+      linters:
+        - nilness
+    
+    # Optionally ignore specific error patterns
+    # - text: "possible nil pointer dereference"
+
+# Optional: Specific paths to lint
+# paths-ignore:
+#   - generated/
+#   - vendor/
