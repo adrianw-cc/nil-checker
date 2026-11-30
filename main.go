@@ -12,6 +12,7 @@ func NilBar() *Bar {
 	return nil
 }
 
+// this is main runner
 func main() {
 	bar := NilBar()
 
